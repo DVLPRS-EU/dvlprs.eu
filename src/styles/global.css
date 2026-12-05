@@ -1,5 +1,4 @@
 @import '@fontsource/dejavu-mono/latin-400.css';
-@import '@fontsource/dejavu-mono/latin-700.css';
 @import '@fontsource-variable/instrument-sans';
 
 /* Black, white and grey, taken from the logo. */
@@ -17,7 +16,8 @@
   --lamp-fill: #e6e6e6;
   --on-wire: #ffffff;
 
-  --font-display: 'DejaVu Sans Mono', Menlo, 'Cascadia Mono', monospace;
+  --font-display: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-logo: 'DejaVu Sans Mono', Menlo, 'Cascadia Mono', monospace;
   --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
 
   /* Modular scale, ratio 1.25 */
@@ -95,8 +95,8 @@ h3 {
   font-family: var(--font-display);
   line-height: 1.1;
   margin: 0;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
