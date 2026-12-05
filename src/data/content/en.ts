@@ -19,7 +19,7 @@ const en: Content = {
     sitemap: 'Sitemap',
   },
   hero: {
-    lede: 'DVLPRS is a studio in Riga that builds websites, mobile apps, AI and blockchain products, and sets up the Home Assistant smart homes and lighting that run on them. One team and one point of contact for the whole job.',
+    lede: 'DVLPRS is a studio in Riga that builds websites, mobile apps, AI and blockchain products, and sets up the Home Assistant smart homes and lighting that run on them.',
     start: 'Start a project',
     see: 'See services',
   },
@@ -37,7 +37,7 @@ const en: Content = {
   services: {
     title: 'What we do',
     intro:
-      'Six services that usually need several different contractors. Pick one, or let us connect them so your app, your house and your lights talk to each other.',
+      'Software and work on site, from one team. Hire us for one service or several: the people who write your app can also install the light switch it controls.',
     software: { name: 'Software', text: 'Products people use on a screen.' },
     physical: { name: 'On site', text: 'Work done in your home or office, with tools and cable.' },
     includes: (s) => `${s} includes`,
@@ -61,8 +61,8 @@ const en: Content = {
       id: 'ai',
       name: 'AI agents and integrations',
       summary:
-        'Practical AI inside your product or daily work: assistants that answer from your own documents, agents that take actions in your systems, and MCP servers that let Claude, ChatGPT and other AI tools work with your service.',
-      includes: ['Assistants on your own data', 'Agents and workflow automation', 'MCP servers and agent skills', 'Pay-per-call APIs for AI agents'],
+        'Practical AI inside your product or daily work: assistants that answer from your own documents, agents that take actions in your systems, n8n workflows that move data between the tools you already use, and MCP servers that let Claude, ChatGPT and other AI tools work with your service.',
+      includes: ['Assistants on your own data', 'Agents and n8n workflow automations', 'MCP servers and agent skills', 'Pay-per-call APIs for AI agents'],
     },
     {
       id: 'chain',
@@ -77,12 +77,13 @@ const en: Content = {
       id: 'home',
       name: 'Home Assistant and automation',
       summary:
-        'Smart homes built on Home Assistant, so lights, heating, blinds, sensors and energy meters work together and run locally, without depending on a vendor cloud. From a first install to custom integrations for devices nothing else supports.',
+        'Smart homes built on Home Assistant, so lights, heating, blinds, sensors and energy meters work together and run locally, without depending on a vendor cloud, and still show up in Apple Home and Google Home. From a first install to custom integrations for devices nothing else supports.',
       includes: [
         'Home Assistant installation and setup',
         'Custom integrations and dashboards',
         'Zigbee, Thread and Matter devices',
         'ESPHome sensors and local voice control',
+        'Apple Home and Google Home integration',
       ],
     },
     {
