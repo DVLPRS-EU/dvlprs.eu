@@ -2,17 +2,18 @@
 // A circuit diagram: one wire runs through each service and ends at a lamp
 // (the IEC lamp symbol, a circle with a cross), which switches on when the wire is drawn.
 const nodes = [
-  { id: 'web', x: 120, y: 70, label: 'Websites' },
-  { id: 'mobile', x: 300, y: 70, label: 'Mobile apps' },
-  { id: 'chain', x: 300, y: 210, label: 'Blockchain' },
-  { id: 'home', x: 120, y: 210, label: 'Home automation' },
+  { id: 'web', x: 100, y: 70, label: 'Websites' },
+  { id: 'mobile', x: 230, y: 70, label: 'Mobile apps' },
+  { id: 'ai', x: 360, y: 70, label: 'AI agents' },
+  { id: 'chain', x: 295, y: 210, label: 'Blockchain' },
+  { id: 'home', x: 165, y: 210, label: 'Home Assistant' },
 ];
 ---
 
 <figure class="schematic">
   <svg viewBox="0 0 470 430" role="img" aria-labelledby="schem-title">
     <title id="schem-title">
-      A circuit connecting websites, mobile apps, blockchain and home automation to a lamp
+      A circuit connecting websites, mobile apps, AI agents, blockchain and Home Assistant to a lamp
     </title>
 
     <defs>
@@ -47,6 +48,13 @@ const nodes = [
               <>
                 <rect x="-9" y="-15" width="18" height="30" rx="3.5" />
                 <path d="M-3 10.5 H3" />
+              </>
+            )}
+            {n.id === 'ai' && (
+              <>
+                <rect x="-10" y="-10" width="20" height="20" rx="3" />
+                <rect x="-4" y="-4" width="8" height="8" rx="1" />
+                <path d="M-5 -10 V-15 M0 -10 V-15 M5 -10 V-15 M-5 10 V15 M0 10 V15 M5 10 V15 M-10 -5 H-15 M-10 0 H-15 M-10 5 H-15 M10 -5 H15 M10 0 H15 M10 5 H15" />
               </>
             )}
             {n.id === 'chain' && (

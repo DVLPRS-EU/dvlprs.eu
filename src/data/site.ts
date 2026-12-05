@@ -5,7 +5,7 @@ export const site = {
   email: 'hello@dvlprs.eu',
   location: 'Riga, Latvia',
   description:
-    'DVLPRS builds websites, mobile apps and blockchain products, and installs home automation and electrical lighting. One team from code to cable, based in Riga, Latvia.',
+    'DVLPRS builds websites, mobile apps, AI and blockchain products, and sets up Home Assistant smart homes and electrical lighting. One team from code to cable, based in Riga, Latvia.',
 };
 
 export type Service = {
@@ -31,6 +31,13 @@ export const software: Service[] = [
     includes: ['Swift and SwiftUI', 'Kotlin and Jetpack Compose', 'App Store and Google Play release', 'Backend and API integration'],
   },
   {
+    id: 'ai',
+    name: 'AI agents and integrations',
+    summary:
+      'Practical AI inside your product or daily work: assistants that answer from your own documents, agents that take actions in your systems, and MCP servers that let Claude, ChatGPT and other AI tools work with your service.',
+    includes: ['Assistants on your own data', 'Agents and workflow automation', 'MCP servers and agent skills', 'Pay-per-call APIs for AI agents'],
+  },
+  {
     id: 'chain',
     name: 'Blockchain products',
     summary:
@@ -42,10 +49,15 @@ export const software: Service[] = [
 export const physical: Service[] = [
   {
     id: 'home',
-    name: 'Home automation',
+    name: 'Home Assistant and automation',
     summary:
-      'Lights, heating, blinds, sensors and energy meters that work together and stay under your control, without a cloud lock-in.',
-    includes: ['Home Assistant setup', 'Zigbee, Thread and Matter devices', 'Custom ESPHome sensors', 'Energy monitoring dashboards'],
+      'Smart homes built on Home Assistant, so lights, heating, blinds, sensors and energy meters work together and run locally, without depending on a vendor cloud. From a first install to custom integrations for devices nothing else supports.',
+    includes: [
+      'Home Assistant installation and setup',
+      'Custom integrations and dashboards',
+      'Zigbee, Thread and Matter devices',
+      'ESPHome sensors and local voice control',
+    ],
   },
   {
     id: 'light',
