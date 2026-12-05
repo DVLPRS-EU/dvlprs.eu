@@ -96,9 +96,10 @@ export const founder = {
   name: 'Kristaps Grinbergs',
   role: 'Founder',
   url: 'https://kristaps.me',
+  // Bio paragraphs use Markdown-style [label](url) links: rendered as HTML on the page, kept as-is in index.md.
   bio: [
-    'Kristaps started DVLPRS after more than a decade of building software. For ten years he was technical co-founder of Qminder, queue management software used by companies such as Bolt and Uber, where he built the iOS apps and the Apple TV queue displays.',
-    'He went on to write smart contracts at Salto X and now leads developer relations at Flare Network, working on AI agents, MCP servers, on-chain payments and developer tools. He speaks at conferences including EthCC and DappCon.',
+    'Kristaps started DVLPRS after more than a decade of building software. For ten years he was technical co-founder of [Qminder](https://www.qminder.com), queue management software used by companies such as [Bolt](https://bolt.eu) and [Uber](https://www.uber.com), where he built the iOS apps and the Apple TV queue displays.',
+    'He went on to write smart contracts at [Salto X](https://saltox.co) and now leads developer relations at [Flare Network](https://flare.network), working on AI agents, MCP servers, on-chain payments and developer tools. He speaks at conferences including EthCC and DappCon.',
     'Away from the keyboard he runs his own home on Home Assistant and writes custom integrations for it, which is how smart homes, lighting and wiring became part of the studio. When you work with DVLPRS, you talk to him directly.',
   ],
   links: [
