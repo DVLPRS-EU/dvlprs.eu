@@ -1,6 +1,7 @@
 ---
 // A circuit diagram: one wire runs through each service and ends at a lamp
 // (the IEC lamp symbol, a circle with a cross), which switches on when the wire is drawn.
+// Each part links to its service in the Services section (ids match the service ids).
 import { getLang, t } from '../data/i18n';
 
 const { title, labels } = t(getLang(Astro.currentLocale)).schematic;
@@ -14,7 +15,7 @@ const nodes = [
 ---
 
 <figure class="schematic">
-  <svg viewBox="0 0 470 430" role="img" aria-labelledby="schem-title">
+  <svg viewBox="0 0 470 430" role="group" aria-labelledby="schem-title">
     <title id="schem-title">{title}</title>
 
     <defs>
@@ -34,7 +35,7 @@ const nodes = [
 
     {
       nodes.map((n) => (
-        <g transform={`translate(${n.x} ${n.y})`}>
+        <a class="part" href={`#${n.id}`} transform={`translate(${n.x} ${n.y})`}>
           <rect class="box" x="-44" y="-28" width="88" height="56" rx="4" />
           <g class="icon">
             {n.id === 'web' && (
@@ -76,16 +77,16 @@ const nodes = [
           <text class="label" y="46" text-anchor="middle">
             {n.label}
           </text>
-        </g>
+        </a>
       ))
     }
 
-    <g transform="translate(300 350)">
+    <a class="part" href="#light" transform="translate(300 350)">
       <circle class="halo" r="90" fill="url(#glow)"></circle>
       <circle class="lamp" r="38"></circle>
       <path class="filament" d="M-26.9 -26.9 L26.9 26.9 M26.9 -26.9 L-26.9 26.9"></path>
       <text class="label" y="64" text-anchor="middle">{labels.light}</text>
-    </g>
+    </a>
   </svg>
 </figure>
 
@@ -146,6 +147,32 @@ const nodes = [
     font-family: var(--font-body);
     font-size: 13px;
     font-weight: 500;
+  }
+  .part {
+    cursor: pointer;
+    outline: none;
+  }
+  .part .box,
+  .part .label {
+    transition:
+      fill 0.2s ease,
+      stroke 0.2s ease;
+  }
+  .part:hover .box,
+  .part:focus-visible .box {
+    stroke: var(--wire);
+    stroke-width: 2.5;
+  }
+  .part:hover .label,
+  .part:focus-visible .label {
+    fill: var(--ink);
+  }
+  .part:focus-visible :is(.box, .lamp) {
+    stroke-width: 3;
+  }
+  .part:hover .lamp,
+  .part:focus-visible .lamp {
+    stroke-width: 3;
   }
   .lamp {
     fill: var(--surface);
