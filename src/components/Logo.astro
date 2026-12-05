@@ -1,0 +1,32 @@
+---
+// The DVLPRS wordmark: lowercase monospace "dvlprs" followed by a text cursor.
+// Set in text (not an image) so it follows the light and dark themes.
+interface Props {
+  size?: string;
+}
+const { size = '1.5rem' } = Astro.props;
+---
+
+<span class="logo" style={`--logo-size: ${size}`} aria-label="dvlprs" role="img">
+  <span aria-hidden="true">dvlprs</span><span class="cursor" aria-hidden="true"></span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.08em;
+    font-family: var(--font-display);
+    font-size: var(--logo-size);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .cursor {
+    width: 0.09em;
+    height: 1.2em;
+    background: var(--cursor);
+    transform: translateY(0.06em);
+  }
+</style>

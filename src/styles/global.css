@@ -1,20 +1,23 @@
-@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource/dejavu-mono/latin-400.css';
+@import '@fontsource/dejavu-mono/latin-700.css';
 @import '@fontsource-variable/instrument-sans';
 
-/* Light: drafting paper, ink, blueprint wire, lamp amber */
+/* Black and white, taken from the logo. The lamp is the only colour. */
 :root {
-  --paper: #f3f5f7;
-  --surface: #ffffff;
-  --ink: #14202e;
-  --ink-soft: #4a5868;
-  --rule: #d5dce3;
-  --wire: #1f6f78;
+  --paper: #ffffff;
+  --surface: #f4f4f4;
+  --ink: #000000;
+  --ink-soft: #555555;
+  --rule: #dddddd;
+  --cursor: #c8c8c8;
+  --wire: #000000;
+  --hover: #333333;
   --lamp: #c98414;
   --lamp-glow: rgba(242, 184, 75, 0.45);
   --lamp-fill: #fdf3df;
   --on-wire: #ffffff;
 
-  --font-display: 'Bricolage Grotesque Variable', 'Avenir Next', system-ui, sans-serif;
+  --font-display: 'DejaVu Sans Mono', Menlo, 'Cascadia Mono', monospace;
   --font-body: 'Instrument Sans Variable', system-ui, sans-serif;
 
   /* Modular scale, ratio 1.25 */
@@ -32,31 +35,35 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #0e1a26;
-    --surface: #132232;
-    --ink: #e6ecf1;
-    --ink-soft: #9fb0c0;
-    --rule: #24384b;
-    --wire: #5fb3bd;
+    --paper: #000000;
+    --surface: #141414;
+    --ink: #ffffff;
+    --ink-soft: #a6a6a6;
+    --rule: #2a2a2a;
+    --cursor: #555555;
+    --wire: #ffffff;
+    --hover: #d0d0d0;
     --lamp: #f2b84b;
     --lamp-glow: rgba(242, 184, 75, 0.35);
     --lamp-fill: #3a3424;
-    --on-wire: #0e1a26;
+    --on-wire: #000000;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --paper: #0e1a26;
-  --surface: #132232;
-  --ink: #e6ecf1;
-  --ink-soft: #9fb0c0;
-  --rule: #24384b;
-  --wire: #5fb3bd;
+  --paper: #000000;
+  --surface: #141414;
+  --ink: #ffffff;
+  --ink-soft: #a6a6a6;
+  --rule: #2a2a2a;
+  --cursor: #555555;
+  --wire: #ffffff;
+  --hover: #d0d0d0;
   --lamp: #f2b84b;
   --lamp-glow: rgba(242, 184, 75, 0.35);
   --lamp-fill: #3a3424;
-  --on-wire: #0e1a26;
+  --on-wire: #000000;
   color-scheme: dark;
 }
 
@@ -88,8 +95,8 @@ h3 {
   font-family: var(--font-display);
   line-height: 1.1;
   margin: 0;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -148,7 +155,7 @@ svg {
   align-items: center;
   gap: 0.6rem;
   padding: 0.85rem 1.4rem;
-  border-radius: 999px;
+  border-radius: 4px;
   font-weight: 600;
   text-decoration: none;
   background: var(--ink);
@@ -158,9 +165,9 @@ svg {
 }
 
 .button:hover {
-  background: var(--wire);
-  border-color: var(--wire);
-  color: var(--on-wire);
+  background: var(--hover);
+  border-color: var(--hover);
+  color: var(--paper);
 }
 
 .button.ghost {

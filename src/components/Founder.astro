@@ -60,15 +60,15 @@ import { founder } from '../data/site';
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
-    border-radius: 18px;
-    filter: grayscale(0.15);
+    border-radius: 4px;
+    filter: grayscale(1) contrast(1.05);
   }
   h2 {
     font-size: var(--step-3);
   }
   .role {
     margin-top: 0.5rem;
-    color: var(--wire);
+    color: var(--ink-soft);
     font-weight: 600;
   }
   .bio {
@@ -88,12 +88,12 @@ import { founder } from '../data/site';
   }
   .links a {
     font-weight: 600;
-    text-decoration-color: var(--wire);
+    text-decoration-color: var(--cursor);
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
   .links a:hover {
-    color: var(--wire);
+    text-decoration-color: var(--ink);
   }
   @media (max-width: 56rem) {
     .grid {

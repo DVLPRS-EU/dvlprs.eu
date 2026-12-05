@@ -23,7 +23,7 @@
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: 999px;
+    border-radius: 4px;
     border: 1px solid var(--rule);
     background: transparent;
     color: var(--ink);
@@ -57,7 +57,7 @@
     button?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     document
       .querySelectorAll('meta[name="theme-color"]')
-      .forEach((m) => m.setAttribute('content', dark ? '#0e1a26' : '#f3f5f7'));
+      .forEach((m) => m.setAttribute('content', dark ? '#000000' : '#ffffff'));
   };
 
   button?.addEventListener('click', () => {

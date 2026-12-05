@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import Logo from './Logo.astro';
 
 const links = [
   { href: '#services', label: 'Services' },
@@ -11,7 +12,7 @@ const links = [
 
 <header class="header">
   <div class="wrap bar">
-    <a class="mark" href="/" aria-label="DVLPRS home">DVLPRS</a>
+    <a class="mark" href="/" aria-label="dvlprs home"><Logo size="1.45rem" /></a>
     <nav aria-label="Main">
       <ul>
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
@@ -37,10 +38,7 @@ const links = [
     min-height: 4rem;
   }
   .mark {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.3rem;
-    letter-spacing: 0.04em;
+    display: inline-flex;
     text-decoration: none;
     margin-right: auto;
   }
