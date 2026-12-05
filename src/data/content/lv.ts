@@ -19,7 +19,7 @@ const lv: Content = {
     sitemap: 'Lapas karte',
   },
   hero: {
-    lede: 'DVLPRS ir studija Rīgā, kas izstrādā mājaslapas, mobilās lietotnes, AI un blokķēdes produktus, kā arī ierīko Home Assistant viedās mājas un apgaismojumu, kas ar tiem darbojas. Viena komanda un viena kontaktpersona visam darbam.',
+    lede: 'DVLPRS ir studija Rīgā, kas izstrādā mājaslapas, mobilās lietotnes, AI un blokķēdes produktus, kā arī ierīko Home Assistant viedās mājas un apgaismojumu, kas ar tiem darbojas.',
     start: 'Sākt projektu',
     see: 'Skatīt pakalpojumus',
   },
@@ -37,7 +37,7 @@ const lv: Content = {
   services: {
     title: 'Ko mēs darām',
     intro:
-      'Seši pakalpojumi, kuriem parasti būtu vajadzīgi vairāki dažādi darbuzņēmēji. Izvēlieties vienu vai ļaujiet mums tos savienot, lai jūsu lietotne, māja un gaismas sarunātos savā starpā.',
+      'Programmatūra un darbi uz vietas no vienas komandas. Piesaistiet mūs vienam pakalpojumam vai vairākiem: tie paši cilvēki, kas raksta jūsu lietotni, var uzstādīt arī gaismas slēdzi, ko tā vada.',
     software: { name: 'Programmatūra', text: 'Produkti, ko cilvēki lieto ekrānā.' },
     physical: { name: 'Uz vietas', text: 'Darbs jūsu mājā vai birojā, ar instrumentiem un kabeļiem.' },
     includes: (s) => `${s}: ietver`,
@@ -61,10 +61,10 @@ const lv: Content = {
       id: 'ai',
       name: 'AI aģenti un integrācijas',
       summary:
-        'Praktisks AI jūsu produktā vai ikdienas darbā: asistenti, kas atbild, balstoties uz jūsu dokumentiem, aģenti, kas veic darbības jūsu sistēmās, un MCP serveri, ar kuriem Claude, ChatGPT un citi AI rīki var strādāt ar jūsu servisu.',
+        'Praktisks AI jūsu produktā vai ikdienas darbā: asistenti, kas atbild, balstoties uz jūsu dokumentiem, aģenti, kas veic darbības jūsu sistēmās, n8n darbplūsmas, kas pārvieto datus starp jau lietotajiem rīkiem, un MCP serveri, ar kuriem Claude, ChatGPT un citi AI rīki var strādāt ar jūsu servisu.',
       includes: [
         'Asistenti, kas strādā ar jūsu datiem',
-        'Aģenti un darbplūsmu automatizācija',
+        'Aģenti un n8n darbplūsmu automatizācijas',
         'MCP serveri un aģentu prasmes',
         'API ar samaksu par katru izsaukumu AI aģentiem',
       ],
@@ -82,12 +82,13 @@ const lv: Content = {
       id: 'home',
       name: 'Home Assistant un automatizācija',
       summary:
-        'Viedās mājas uz Home Assistant bāzes, lai gaismas, apkure, žalūzijas, sensori un enerģijas skaitītāji strādātu kopā un darbotos lokāli, neatkarīgi no ražotāja mākoņa. No pirmās uzstādīšanas līdz pielāgotām integrācijām ierīcēm, kuras nekas cits neatbalsta.',
+        'Viedās mājas uz Home Assistant bāzes, lai gaismas, apkure, žalūzijas, sensori un enerģijas skaitītāji strādātu kopā un darbotos lokāli, neatkarīgi no ražotāja mākoņa, un vienlaikus ir pieejamas Apple Home un Google Home. No pirmās uzstādīšanas līdz pielāgotām integrācijām ierīcēm, kuras nekas cits neatbalsta.',
       includes: [
         'Home Assistant uzstādīšana un konfigurēšana',
         'Pielāgotas integrācijas un paneļi',
         'Zigbee, Thread un Matter ierīces',
         'ESPHome sensori un lokāla balss vadība',
+        'Apple Home un Google Home integrācija',
       ],
     },
     {
