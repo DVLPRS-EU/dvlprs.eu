@@ -1,24 +1,257 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+import { site } from '../data/site';
+
+const links = [
+  { href: '/#services', label: 'Services', note: 'What DVLPRS builds' },
+  { href: '/#process', label: 'Process', note: 'How a project runs' },
+  { href: '/#faq', label: 'FAQ', note: 'Common questions' },
+  { href: '/#contact', label: 'Contact', note: 'Start a conversation' },
+];
 ---
 
-<Base title="Page not found | DVLPRS" noindex>
+<Base title="Page not found | DVLPRS" description="The page you were looking for does not exist." noindex>
   <Header />
-  <main id="main" class="section">
-    <div class="wrap">
-      <h1>This page does not exist.</h1>
-      <p class="text">The link may be old or mistyped. Everything DVLPRS does is on the <a href="/">home page</a>.</p>
+  <main id="main" class="notfound">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="eyebrow">Error 404</p>
+        <h1>This page does not exist.</h1>
+        <p class="lede">
+          The link may be old, moved or mistyped. Everything DVLPRS does is on the home page, and a real person answers
+          email.
+        </p>
+        <div class="actions">
+          <a class="button" href="/">Back to home</a>
+          <a class="button ghost" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
+
+      <div class="terminal" aria-hidden="true">
+        <div class="term-bar"><span></span><span></span><span></span></div>
+        <pre class="term-body"><span class="prompt">$</span> cd <span class="path" data-path>/this-page</span>
+<span class="err">cd: no such file or directory</span>
+<span class="prompt">$</span> cd /
+<span class="ok">dvlprs.eu</span>
+<span class="prompt">$</span> <span class="blink"></span></pre>
+      </div>
     </div>
+
+    <nav class="wrap more" aria-label="Popular sections">
+      <h2>Or jump to</h2>
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href}>
+                <span class="label">{l.label}</span>
+                <span class="note">{l.note}</span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </main>
 </Base>
 
+<script is:inline>
+  // Show the path the visitor actually requested in the terminal.
+  (function () {
+    var el = document.querySelector('[data-path]');
+    if (!el) return;
+    var p = decodeURIComponent(location.pathname || '/');
+    if (p.length > 40) p = p.slice(0, 37) + '...';
+    el.textContent = p;
+  })();
+</script>
+
 <style>
-  h1 {
-    font-size: var(--step-3);
+  .notfound {
+    min-height: calc(100vh - 4rem);
+    padding-block: clamp(3rem, 2rem + 5vw, 6.5rem);
+    display: grid;
+    align-content: center;
+    gap: clamp(3rem, 2rem + 4vw, 5rem);
   }
-  .text {
-    margin-top: 1rem;
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+  }
+  .eyebrow {
+    font-family: var(--font-logo);
+    font-size: var(--step--1);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--ink-soft);
+  }
+  h1 {
+    margin-top: 1rem;
+    font-size: var(--step-4);
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+  .lede {
+    margin-top: 1.5rem;
+    max-width: 32rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .terminal {
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .term-bar {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .term-bar span {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--cursor);
+  }
+  .term-body {
+    margin: 0;
+    padding: 1.25rem 1.25rem 1.5rem;
+    font-family: var(--font-logo);
+    font-size: clamp(0.8rem, 0.75rem + 0.3vw, 0.95rem);
+    line-height: 1.8;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .prompt {
+    color: var(--ink-soft);
+  }
+  .path {
+    text-decoration: underline;
+    text-decoration-color: var(--cursor);
+    text-underline-offset: 0.2em;
+  }
+  .err {
+    color: var(--ink-soft);
+  }
+  .ok {
+    font-weight: 700;
+  }
+  .blink {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    vertical-align: -0.2em;
+    background: var(--ink);
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  .more h2 {
+    font-size: var(--step--1);
+    font-family: var(--font-logo);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .more ul {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+  }
+  .more li + li a {
+    border-left: 1px solid var(--rule);
+  }
+  .more a {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 1.25rem 2.5rem 1.25rem 1.25rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+  .more li:first-child a {
+    padding-left: 0;
+  }
+  .more a:hover {
+    background: var(--surface);
+  }
+  .more li:first-child a:hover {
+    background: none;
+  }
+  .label {
+    font-weight: 600;
+  }
+  .note {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+  .arrow {
+    position: absolute;
+    right: 1.25rem;
+    top: 1.25rem;
+    color: var(--ink-soft);
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+  .more a:hover .arrow {
+    transform: translateX(3px);
+    color: var(--ink);
+  }
+
+  @media (max-width: 56rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .more ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .more li:nth-child(3) a {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .more li:nth-child(n + 3) a {
+      border-top: 1px solid var(--rule);
+    }
+    .more li:nth-child(3) a:hover {
+      background: none;
+    }
+  }
+  @media (max-width: 30rem) {
+    .more ul {
+      grid-template-columns: 1fr;
+    }
+    .more li a {
+      border-left: 0 !important;
+      padding-left: 0;
+    }
+    .more li + li a {
+      border-top: 1px solid var(--rule);
+    }
+    .more a:hover {
+      background: none;
+    }
   }
 </style>
