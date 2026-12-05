@@ -1,15 +1,16 @@
 ---
 import { site } from '../data/site';
 import Logo from './Logo.astro';
+import { getLang, t } from '../data/i18n';
+const c = t(getLang(Astro.currentLocale));
 const year = new Date().getFullYear();
 ---
 
 <section class="section contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <h2 id="contact-title">Tell us what you want to build or wire up.</h2>
+    <h2 id="contact-title">{c.contact.title}<span class="cursor" aria-hidden="true"></span></h2>
     <p class="text">
-      Send a few lines about the project, a rough timeline and where you are. You will get a reply within two working
-      days.
+      {c.contact.text}
     </p>
     <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
   </div>

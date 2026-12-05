@@ -1,32 +1,52 @@
 ---
 import '../styles/global.css';
-import { site } from '../data/site';
+import { site, founder } from '../data/site';
+import { getLang, langs, languages, localePath, defaultLang, t } from '../data/i18n';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** The page's path in the default language; used for hreflang links to its translations. */
+  path?: string;
 }
 
-const { title = site.title, description = site.description, noindex = false } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const c = t(lang);
+const { title = c.title, description = c.description, noindex = false, path = '/' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
+const alternate = (l: typeof lang) => new URL(localePath(l, path), Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="author" content="Kristaps Grinbergs" />
+    {
+      !noindex && (
+        <>
+          {langs.map((l) => (
+            <link rel="alternate" hreflang={l} href={alternate(l)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={alternate(defaultLang)} />
+        </>
+      )
+    }
+    <meta name="author" content={founder.name} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="512x512" href="/logo.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    {!noindex && <link rel="alternate" type="text/markdown" href="/index.md" title="Page content as Markdown" />}
+    {
+      !noindex && (
+        <link rel="alternate" type="text/markdown" href={localePath(lang, '/index.md')} title="Page content as Markdown" />
+      )
+    }
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
@@ -35,11 +55,16 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={languages[lang].ogLocale} />
+    {
+      langs
+        .filter((l) => l !== lang)
+        .map((l) => <meta property="og:locale:alternate" content={languages[l].ogLocale} />)
+    }
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="dvlprs: websites, apps, AI agents, blockchain, Home Assistant and lighting. Riga, Latvia." />
+    <meta property="og:image:alt" content={c.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@fassko" />
     <meta name="generator" content={Astro.generator} />
@@ -53,7 +78,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <slot name="head" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{c.ui.skip}</a>
     <slot />
   </body>
 </html>

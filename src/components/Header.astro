@@ -1,24 +1,31 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
 import Logo from './Logo.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { getLang, localePath, t } from '../data/i18n';
+
+const lang = getLang(Astro.currentLocale);
+const c = t(lang);
+const nav = c.ui.nav;
 
 const links = [
-  { href: '/#services', label: 'Services' },
-  { href: '/#process', label: 'Process' },
-  { href: '/#founder', label: 'Founder' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '/#contact', label: 'Contact' },
-];
+  { href: '/#services', label: nav.services },
+  { href: '/#process', label: nav.process },
+  { href: '/#founder', label: nav.founder },
+  { href: '/#faq', label: nav.faq },
+  { href: '/#contact', label: nav.contact },
+].map((l) => ({ ...l, href: localePath(lang, l.href) }));
 ---
 
 <header class="header">
   <div class="wrap bar">
-    <a class="mark" href="/" aria-label="dvlprs home"><Logo size="1.45rem" /></a>
-    <nav aria-label="Main">
+    <a class="mark" href={localePath(lang)} aria-label={c.ui.home}><Logo size="1.45rem" /></a>
+    <nav aria-label={c.ui.mainNav}>
       <ul>
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
+    <LanguageSwitch />
     <ThemeToggle />
   </div>
 </header>

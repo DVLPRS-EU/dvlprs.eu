@@ -1,19 +1,20 @@
 ---
 import { site } from '../data/site';
+import { getLang, t } from '../data/i18n';
+const c = t(getLang(Astro.currentLocale));
 import Schematic from './Schematic.astro';
 ---
 
 <section class="hero">
   <div class="wrap grid">
     <div class="copy">
-      <h1>From the first line of code to the last light switch.<span class="cursor" aria-hidden="true"></span></h1>
+      <h1>{c.tagline}<span class="cursor" aria-hidden="true"></span></h1>
       <p class="lede">
-        DVLPRS is a studio in Riga that builds websites, mobile apps, AI and blockchain products, and sets up the Home
-        Assistant smart homes and lighting that run on them. One team and one point of contact for the whole job.
+        {c.hero.lede}
       </p>
       <div class="actions">
-        <a class="button" href={`mailto:${site.email}`}>Start a project</a>
-        <a class="button ghost" href="#services">See services</a>
+        <a class="button" href={`mailto:${site.email}`}>{c.hero.start}</a>
+        <a class="button ghost" href="#services">{c.hero.see}</a>
       </div>
     </div>
     <Schematic />
@@ -35,15 +36,6 @@ import Schematic from './Schematic.astro';
     font-weight: 600;
     letter-spacing: -0.035em;
     line-height: 1.04;
-  }
-  /* the cursor from the logo */
-  .cursor {
-    display: inline-block;
-    width: 0.09em;
-    height: 1.05em;
-    margin-left: 0.12em;
-    vertical-align: -0.18em;
-    background: var(--cursor);
   }
   .lede {
     margin-top: 1.5rem;

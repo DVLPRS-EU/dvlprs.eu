@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import photo from '../assets/kristaps.jpg';
 import { founder } from '../data/site';
+import { getLang, t } from '../data/i18n';
+const c = t(getLang(Astro.currentLocale));
 
 const escape = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -18,7 +20,7 @@ const linkify = (text: string) =>
   <div class="wrap grid">
     <Image
       src={photo}
-      alt="Portrait of Kristaps Grinbergs"
+      alt={c.founder.photoAlt}
       width={420}
       height={420}
       widths={[280, 420, 680]}
@@ -26,10 +28,10 @@ const linkify = (text: string) =>
       class="photo"
     />
     <div class="copy">
-      <h2 id="founder-title">{founder.name}</h2>
-      <p class="role">{founder.role}, based in Riga</p>
+      <h2 id="founder-title">{founder.name}<span class="cursor" aria-hidden="true"></span></h2>
+      <p class="role">{c.founder.roleLine}</p>
       <div class="bio">
-        {founder.bio.map((p) => <p set:html={linkify(p)} />)}
+        {c.founder.bio.map((p) => <p set:html={linkify(p)} />)}
       </div>
       <ul class="links">
         {

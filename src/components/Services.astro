@@ -1,16 +1,16 @@
 ---
-import { software, physical, type Service } from '../data/site';
+import { getLang, t, type Service } from '../data/i18n';
+
+const c = t(getLang(Astro.currentLocale));
 
 const groups: { name: string; text: string; items: Service[] }[] = [
   {
-    name: 'Software',
-    text: 'Products people use on a screen.',
-    items: software,
+    ...c.services.software,
+    items: c.software,
   },
   {
-    name: 'On site',
-    text: 'Work done in your home or office, with tools and cable.',
-    items: physical,
+    ...c.services.physical,
+    items: c.physical,
   },
 ];
 ---
@@ -18,11 +18,8 @@ const groups: { name: string; text: string; items: Service[] }[] = [
 <section class="section" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="services-title">What we do</h2>
-      <p>
-        Six services that usually need several different contractors. Pick one, or let us connect them so your app,
-        your house and your lights talk to each other.
-      </p>
+      <h2 id="services-title">{c.services.title}<span class="cursor" aria-hidden="true"></span></h2>
+      <p>{c.services.intro}</p>
     </div>
 
     {
@@ -37,7 +34,7 @@ const groups: { name: string; text: string; items: Service[] }[] = [
               <li class="row" id={s.id}>
                 <h4>{s.name}</h4>
                 <p class="summary">{s.summary}</p>
-                <ul class="includes" aria-label={`${s.name} includes`}>
+                <ul class="includes" aria-label={c.services.includes(s.name)}>
                   {s.includes.map((i) => (
                     <li>{i}</li>
                   ))}

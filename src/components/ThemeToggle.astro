@@ -1,4 +1,17 @@
-<button class="theme-toggle" type="button" aria-label="Switch to dark theme" data-theme-toggle>
+---
+import { getLang, t } from '../data/i18n';
+
+const { ui } = t(getLang(Astro.currentLocale));
+---
+
+<button
+  class="theme-toggle"
+  type="button"
+  aria-label={ui.themeToDark}
+  data-theme-toggle
+  data-label-dark={ui.themeToDark}
+  data-label-light={ui.themeToLight}
+>
   <svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
     <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
     <path
@@ -54,7 +67,8 @@
   const sync = () => {
     const dark = isDark();
     root.classList.toggle('is-dark', dark);
-    button?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    const label = dark ? button?.dataset.labelLight : button?.dataset.labelDark;
+    if (label) button?.setAttribute('aria-label', label);
     document
       .querySelectorAll('meta[name="theme-color"]')
       .forEach((m) => m.setAttribute('content', dark ? '#000000' : '#ffffff'));

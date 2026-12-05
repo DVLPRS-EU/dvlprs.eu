@@ -1,11 +1,15 @@
 ---
 // JSON-LD describing the studio, its founder, services and FAQ, for search engines and AI assistants.
-// Every fact here is also visible on the page.
-import { site, software, physical, founder, faq } from '../data/site';
+// Every fact here is also visible on the page, in the page's language.
+import { site, founder } from '../data/site';
+import { getLang, langs, localePath, t } from '../data/i18n';
 import photo from '../assets/kristaps.jpg';
 import { getImage } from 'astro:assets';
 
+const lang = getLang(Astro.currentLocale);
+const c = t(lang);
 const url = site.url;
+const home = `${url}${localePath(lang, '/')}`;
 const portrait = await getImage({ src: photo, width: 600, format: 'jpg' });
 const abs = (p: string) => new URL(p, url).toString();
 
@@ -20,9 +24,10 @@ const graph = {
       url: `${url}/`,
       logo: { '@type': 'ImageObject', url: abs('/logo.png'), width: 512, height: 512 },
       image: abs('/og.png'),
-      description: site.description,
+      description: c.description,
       email: site.email,
       address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country },
+      availableLanguage: langs,
       founder: { '@id': `${url}/#founder` },
       knowsAbout: [
         'Web development',
@@ -38,14 +43,15 @@ const graph = {
       ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Services',
-        itemListElement: [...software, ...physical].map((s) => ({
+        name: c.services.title,
+        itemListElement: [...c.software, ...c.physical].map((s) => ({
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            '@id': `${url}/#${s.id}`,
+            '@id': `${home}#${s.id}`,
             name: s.name,
             description: s.summary,
+            inLanguage: lang,
             provider: { '@id': `${url}/#org` },
           },
         })),
@@ -55,11 +61,11 @@ const graph = {
       '@type': 'Person',
       '@id': `${url}/#founder`,
       name: founder.name,
-      jobTitle: founder.role,
+      jobTitle: c.founder.role,
       url: founder.url,
       image: abs(portrait.src),
       worksFor: { '@id': `${url}/#org` },
-      homeLocation: { '@type': 'Place', name: site.location },
+      homeLocation: { '@type': 'Place', name: c.location },
       sameAs: founder.links.map((l) => l.href),
     },
     {
@@ -67,21 +73,21 @@ const graph = {
       '@id': `${url}/#website`,
       url: `${url}/`,
       name: site.name,
-      inLanguage: 'en',
+      inLanguage: langs,
       publisher: { '@id': `${url}/#org` },
     },
     {
       '@type': ['WebPage', 'FAQPage'],
-      '@id': `${url}/#webpage`,
-      url: `${url}/`,
-      name: site.title,
-      description: site.description,
-      inLanguage: 'en',
+      '@id': `${home}#webpage`,
+      url: home,
+      name: c.title,
+      description: c.description,
+      inLanguage: lang,
       isPartOf: { '@id': `${url}/#website` },
       about: { '@id': `${url}/#org` },
       primaryImageOfPage: abs('/og.png'),
       dateModified: site.updated,
-      mainEntity: faq.map((f) => ({
+      mainEntity: c.faq.items.map((f) => ({
         '@type': 'Question',
         name: f.q,
         acceptedAnswer: { '@type': 'Answer', text: f.a },
