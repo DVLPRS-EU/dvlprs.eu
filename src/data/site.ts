@@ -1,7 +1,6 @@
 export const site = {
   name: 'DVLPRS',
   url: 'https://dvlprs.eu',
-  // TODO: confirm the public contact address before launch.
   email: 'hello@dvlprs.eu',
   location: 'Riga, Latvia',
   city: 'Riga',
