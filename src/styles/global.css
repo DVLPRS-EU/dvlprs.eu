@@ -2,7 +2,7 @@
 @import '@fontsource/dejavu-mono/latin-700.css';
 @import '@fontsource-variable/instrument-sans';
 
-/* Black and white, taken from the logo. The lamp is the only colour. */
+/* Black, white and grey, taken from the logo. */
 :root {
   --paper: #ffffff;
   --surface: #f4f4f4;
@@ -12,9 +12,9 @@
   --cursor: #c8c8c8;
   --wire: #000000;
   --hover: #333333;
-  --lamp: #c98414;
-  --lamp-glow: rgba(242, 184, 75, 0.45);
-  --lamp-fill: #fdf3df;
+  --lamp: #000000;
+  --lamp-glow: rgba(0, 0, 0, 0.12);
+  --lamp-fill: #e6e6e6;
   --on-wire: #ffffff;
 
   --font-display: 'DejaVu Sans Mono', Menlo, 'Cascadia Mono', monospace;
@@ -43,9 +43,9 @@
     --cursor: #555555;
     --wire: #ffffff;
     --hover: #d0d0d0;
-    --lamp: #f2b84b;
-    --lamp-glow: rgba(242, 184, 75, 0.35);
-    --lamp-fill: #3a3424;
+    --lamp: #ffffff;
+    --lamp-glow: rgba(255, 255, 255, 0.22);
+    --lamp-fill: #3a3a3a;
     --on-wire: #000000;
     color-scheme: dark;
   }
@@ -60,9 +60,9 @@
   --cursor: #555555;
   --wire: #ffffff;
   --hover: #d0d0d0;
-  --lamp: #f2b84b;
-  --lamp-glow: rgba(242, 184, 75, 0.35);
-  --lamp-fill: #3a3424;
+  --lamp: #ffffff;
+  --lamp-glow: rgba(255, 255, 255, 0.22);
+  --lamp-fill: #3a3a3a;
   --on-wire: #000000;
   color-scheme: dark;
 }
