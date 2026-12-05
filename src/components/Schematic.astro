@@ -1,20 +1,21 @@
 ---
 // A circuit diagram: one wire runs through each service and ends at a lamp
 // (the IEC lamp symbol, a circle with a cross), which switches on when the wire is drawn.
+import { getLang, t } from '../data/i18n';
+
+const { title, labels } = t(getLang(Astro.currentLocale)).schematic;
 const nodes = [
-  { id: 'web', x: 100, y: 70, label: 'Websites' },
-  { id: 'mobile', x: 230, y: 70, label: 'Mobile apps' },
-  { id: 'ai', x: 360, y: 70, label: 'AI agents' },
-  { id: 'chain', x: 295, y: 210, label: 'Blockchain' },
-  { id: 'home', x: 165, y: 210, label: 'Home Assistant' },
+  { id: 'web', x: 100, y: 70, label: labels.web },
+  { id: 'mobile', x: 230, y: 70, label: labels.mobile },
+  { id: 'ai', x: 360, y: 70, label: labels.ai },
+  { id: 'chain', x: 295, y: 210, label: labels.chain },
+  { id: 'home', x: 165, y: 210, label: labels.home },
 ];
 ---
 
 <figure class="schematic">
   <svg viewBox="0 0 470 430" role="img" aria-labelledby="schem-title">
-    <title id="schem-title">
-      A circuit connecting websites, mobile apps, AI agents, blockchain and Home Assistant to a lamp
-    </title>
+    <title id="schem-title">{title}</title>
 
     <defs>
       <radialGradient id="glow">
@@ -83,7 +84,7 @@ const nodes = [
       <circle class="halo" r="90" fill="url(#glow)"></circle>
       <circle class="lamp" r="38"></circle>
       <path class="filament" d="M-26.9 -26.9 L26.9 26.9 M26.9 -26.9 L-26.9 26.9"></path>
-      <text class="label" y="64" text-anchor="middle">Lighting</text>
+      <text class="label" y="64" text-anchor="middle">{labels.light}</text>
     </g>
   </svg>
 </figure>

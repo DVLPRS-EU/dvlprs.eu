@@ -1,5 +1,7 @@
 ---
-import { faq, site } from '../data/site';
+import { site } from '../data/site';
+import { getLang, t } from '../data/i18n';
+const c = t(getLang(Astro.currentLocale));
 
 // Answers are plain text (they also feed structured data); only the email is turned into a link.
 const parts = (text: string) => text.split(site.email);
@@ -8,12 +10,12 @@ const parts = (text: string) => text.split(site.email);
 <section class="section" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="faq-title">Questions we hear often</h2>
-      <p>Short answers before you write. If yours is not here, ask it by email.</p>
+      <h2 id="faq-title">{c.faq.title}<span class="cursor" aria-hidden="true"></span></h2>
+      <p>{c.faq.intro}</p>
     </div>
     <div class="list">
       {
-        faq.map((f) => (
+        c.faq.items.map((f) => (
           <div class="item">
             <h3>{f.q}</h3>
             <p>

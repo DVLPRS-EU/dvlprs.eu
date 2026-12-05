@@ -100,6 +100,17 @@ h3 {
   text-wrap: balance;
 }
 
+/* the cursor from the logo, closing each heading */
+h1 > .cursor,
+h2 > .cursor {
+  display: inline-block;
+  width: 0.09em;
+  height: 1.05em;
+  margin-left: 0.12em;
+  vertical-align: -0.18em;
+  background: var(--cursor);
+}
+
 p {
   margin: 0;
   text-wrap: pretty;

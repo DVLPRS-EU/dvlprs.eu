@@ -1,0 +1,25 @@
+---
+// The one-page site. Rendered once per language by src/pages/index.astro and src/pages/<lang>/index.astro.
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Services from './Services.astro';
+import Process from './Process.astro';
+import Founder from './Founder.astro';
+import Contact from './Contact.astro';
+import Faq from './Faq.astro';
+import StructuredData from './StructuredData.astro';
+---
+
+<Base>
+  <StructuredData slot="head" />
+  <Header />
+  <main id="main">
+    <Hero />
+    <Services />
+    <Process />
+    <Founder />
+    <Faq />
+    <Contact />
+  </main>
+</Base>

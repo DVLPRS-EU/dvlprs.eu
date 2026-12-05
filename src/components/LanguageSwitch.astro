@@ -1,0 +1,41 @@
+---
+// Links to the same page in the other language(s).
+import { getLang, langs, languages, localePath, defaultLang, t } from '../data/i18n';
+
+const lang = getLang(Astro.currentLocale);
+const { ui } = t(lang);
+// The current path without its language prefix, e.g. "/lv/" -> "/".
+// The 404 page has no translation, so it links to the home page instead.
+const current = Astro.url.pathname.startsWith('/404') ? '/' : Astro.url.pathname;
+const path = lang === defaultLang ? current : current.slice(lang.length + 1) || '/';
+const others = langs.filter((l) => l !== lang);
+---
+
+{
+  others.map((l) => (
+    <a class="lang" href={localePath(l, path)} hreflang={l} lang={l} aria-label={ui.switchLang}>
+      {languages[l].short}
+    </a>
+  ))
+}
+
+<style>
+  .lang {
+    display: grid;
+    place-items: center;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding-inline: 0.5rem;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+  .lang:hover {
+    border-color: var(--ink);
+  }
+</style>

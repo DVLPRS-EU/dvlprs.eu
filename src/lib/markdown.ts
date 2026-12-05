@@ -1,85 +1,94 @@
-// Plain-text versions of the page for AI agents: /llms.txt, /llms-full.txt and /index.md.
+// Plain-text versions of the page for AI agents: /llms.txt, /llms-full.txt and /<lang>/index.md.
 // Built from the same data as the HTML, so the two never drift apart.
-import { site, software, physical, steps, founder, faq, type Service } from '../data/site';
+import { site, founder } from '../data/site';
+import { t, langs, languages, localePath, type Lang, type Service } from '../data/i18n';
+
+const abs = (lang: Lang, path: string) => `${site.url}${localePath(lang, path)}`;
 
 const service = (s: Service) =>
   [`### ${s.name}`, '', s.summary, '', ...s.includes.map((i) => `- ${i}`)].join('\n');
 
-/** Short overview in the llms.txt format (https://llmstxt.org). */
+/** Short overview in the llms.txt format (https://llmstxt.org). Written in English. */
 export function llmsTxt(): string {
-  const all = [...software, ...physical];
+  const c = t('en');
+  const all = [...c.software, ...c.physical];
   return `# ${site.name}
 
-> ${site.description}
+> ${c.description}
 
 ${site.name} (also written "dvlprs") is a studio in Riga founded by ${founder.name}. It covers software (websites, mobile apps, AI agents and integrations, blockchain products) and on-site work (Home Assistant smart homes, electrical wiring and lighting). Every project gets a written scope and a fixed estimate, and the client owns all code and documentation at handover.
 
-- Location: ${site.location}
+- Location: ${c.location}
 - Contact: ${site.email} (reply within two working days)
+- Languages: ${langs.map((l) => languages[l].label).join(', ')}
 - Last updated: ${site.updated}
 
 ## Services
 
-${all.map((s) => `- [${s.name}](${site.url}/#${s.id}): ${s.summary}`).join('\n')}
+${all.map((s) => `- [${s.name}](${abs('en', `/#${s.id}`)}): ${s.summary}`).join('\n')}
 
 ## Pages
 
-- [Home page (Markdown)](${site.url}/index.md): the full site content as Markdown
+${langs.map((l) => `- [Home page (Markdown, ${languages[l].label})](${abs(l, '/index.md')}): the full site content as Markdown`).join('\n')}
 - [Full content for LLMs](${site.url}/llms-full.txt): services, process, founder and FAQ in one file
-- [Founder](${site.url}/#founder): ${founder.name}, ${founder.url}
+- [Founder](${abs('en', '/#founder')}): ${founder.name}, ${founder.url}
 
 ## Optional
 
-- [How a project runs](${site.url}/#process)
-- [FAQ](${site.url}/#faq)
+- [How a project runs](${abs('en', '/#process')})
+- [FAQ](${abs('en', '/#faq')})
 `;
 }
 
-/** The whole page as Markdown. */
-export function fullMarkdown(): string {
-  return `# ${site.name}: ${site.tagline}
+/** The whole page as Markdown, in one language. */
+export function fullMarkdown(lang: Lang): string {
+  const c = t(lang);
+  const m = c.markdown;
+  return `# ${site.name}: ${c.tagline}
 
-> ${site.description}
+> ${c.description}
 
-Website: ${site.url}
-Contact: ${site.email}
-Location: ${site.location}
-Last updated: ${site.updated}
+${m.website}: ${abs(lang, '/')}
+${m.contact}: ${site.email}
+${m.location}: ${c.location}
+${m.updated}: ${site.updated}
 
-## What we do
+## ${c.services.title}
 
-Six services that usually need several different contractors. Pick one, or let us connect them so your app, your house and your lights talk to each other.
+${c.services.intro}
 
-## Software
+## ${c.services.software.name}
 
-Products people use on a screen.
+${c.services.software.text}
 
-${software.map(service).join('\n\n')}
+${c.software.map(service).join('\n\n')}
 
-## On site
+## ${c.services.physical.name}
 
-Work done in your home or office, with tools and cable.
+${c.services.physical.text}
 
-${physical.map(service).join('\n\n')}
+${c.physical.map(service).join('\n\n')}
 
-## How a project runs
+## ${c.process.title}
 
-The same four steps whether we are shipping an app or wiring a living room.
+${c.process.intro}
 
-${steps.map((s, i) => `${i + 1}. **${s.name}.** ${s.text}`).join('\n')}
+${c.process.steps.map((s, i) => `${i + 1}. **${s.name}.** ${s.text}`).join('\n')}
 
-## Founder: ${founder.name}
+## ${m.founder}: ${founder.name}
 
-${founder.bio.join('\n\n')}
+${c.founder.bio.join('\n\n')}
 
 ${founder.links.map((l) => `- [${l.label}](${l.href})`).join('\n')}
 
-## Frequently asked questions
+## ${m.faq}
 
-${faq.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
+${c.faq.items.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 
-## Contact
+## ${m.contact}
 
-Send a few lines about the project, a rough timeline and where you are to ${site.email}. You will get a reply within two working days.
+${c.contact.text}
+
+${site.email}
 `;
 }

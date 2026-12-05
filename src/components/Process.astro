@@ -1,16 +1,17 @@
 ---
-import { steps } from '../data/site';
+import { getLang, t } from '../data/i18n';
+const c = t(getLang(Astro.currentLocale));
 ---
 
 <section class="section" id="process" aria-labelledby="process-title">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="process-title">How a project runs</h2>
-      <p>The same four steps whether we are shipping an app or wiring a living room.</p>
+      <h2 id="process-title">{c.process.title}<span class="cursor" aria-hidden="true"></span></h2>
+      <p>{c.process.intro}</p>
     </div>
     <ol class="steps">
       {
-        steps.map((s, i) => (
+        c.process.steps.map((s, i) => (
           <li>
             <span class="num" aria-hidden="true">{i + 1}</span>
             <h3>{s.name}</h3>
