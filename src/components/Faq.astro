@@ -1,0 +1,51 @@
+---
+import { faq } from '../data/site';
+---
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="faq-title">Questions we hear often</h2>
+      <p>Short answers before you write. If yours is not here, ask it by email.</p>
+    </div>
+    <div class="list">
+      {
+        faq.map((f) => (
+          <div class="item">
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(2rem, 1rem + 4vw, 5rem);
+    border-top: 1px solid var(--ink);
+  }
+  .item {
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  h3 {
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .item p {
+    margin-top: 0.75rem;
+    color: var(--ink-soft);
+    max-width: 34rem;
+  }
+  @media (max-width: 56rem) {
+    .list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

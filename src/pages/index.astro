@@ -6,15 +6,19 @@ import Services from '../components/Services.astro';
 import Process from '../components/Process.astro';
 import Founder from '../components/Founder.astro';
 import Contact from '../components/Contact.astro';
+import Faq from '../components/Faq.astro';
+import StructuredData from '../components/StructuredData.astro';
 ---
 
 <Base>
+  <StructuredData slot="head" />
   <Header />
   <main id="main">
     <Hero />
     <Services />
     <Process />
     <Founder />
+    <Faq />
     <Contact />
   </main>
 </Base>

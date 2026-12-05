@@ -18,6 +18,11 @@ const year = new Date().getFullYear();
   <div class="wrap row">
     <span>&copy; {year} dvlprs</span>
     <span>{site.location}</span>
+    <span class="machine">
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/index.md">Markdown</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </span>
   </div>
 </footer>
 
@@ -55,6 +60,14 @@ const year = new Date().getFullYear();
     padding-block: 1.75rem;
     font-size: var(--step--1);
     color: var(--ink-soft);
+  }
+  .machine {
+    display: flex;
+    gap: 1rem;
+  }
+  .machine a {
+    color: inherit;
+    text-underline-offset: 3px;
   }
   .row {
     display: flex;
