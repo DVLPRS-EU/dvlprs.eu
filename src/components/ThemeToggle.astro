@@ -74,15 +74,27 @@ const { ui } = t(getLang(Astro.currentLocale));
       .forEach((m) => m.setAttribute('content', dark ? '#000000' : '#ffffff'));
   };
 
-  button?.addEventListener('click', () => {
-    const next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
+  const systemTheme = () => (media.matches ? 'dark' : 'light');
+
+  // Store a choice only while it differs from the system setting, so picking
+  // the system's own theme (or the system switching to match) returns to auto.
+  const setOverride = (theme: string | null) => {
+    if (theme && theme !== systemTheme()) {
+      root.dataset.theme = theme;
+    } else {
+      delete root.dataset.theme;
+    }
     try {
-      localStorage.setItem('theme', next);
+      if (root.dataset.theme) localStorage.setItem('theme', root.dataset.theme);
+      else localStorage.removeItem('theme');
     } catch {}
     sync();
+  };
+
+  button?.addEventListener('click', () => {
+    setOverride(isDark() ? 'light' : 'dark');
   });
 
-  media.addEventListener('change', sync);
-  sync();
+  media.addEventListener('change', () => setOverride(root.dataset.theme ?? null));
+  setOverride(root.dataset.theme ?? null);
 </script>
