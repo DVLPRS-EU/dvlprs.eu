@@ -1,5 +1,8 @@
 ---
-import { faq } from '../data/site';
+import { faq, site } from '../data/site';
+
+// Answers are plain text (they also feed structured data); only the email is turned into a link.
+const parts = (text: string) => text.split(site.email);
 ---
 
 <section class="section" id="faq" aria-labelledby="faq-title">
@@ -13,7 +16,14 @@ import { faq } from '../data/site';
         faq.map((f) => (
           <div class="item">
             <h3>{f.q}</h3>
-            <p>{f.a}</p>
+            <p>
+              {parts(f.a).map((chunk, i) => (
+                <>
+                  {i > 0 && <a href={`mailto:${site.email}`}>{site.email}</a>}
+                  {chunk}
+                </>
+              ))}
+            </p>
           </div>
         ))
       }
@@ -28,6 +38,15 @@ import { faq } from '../data/site';
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 clamp(2rem, 1rem + 4vw, 5rem);
     border-top: 1px solid var(--ink);
+  }
+  .item a {
+    color: var(--ink);
+    text-decoration-color: var(--cursor);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .item a:hover {
+    text-decoration-color: var(--ink);
   }
   .item {
     padding-block: 1.75rem;
