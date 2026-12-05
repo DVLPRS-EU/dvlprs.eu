@@ -1,9 +1,14 @@
 export const site = {
   name: 'DVLPRS',
   url: 'https://dvlprs.eu',
-  // TODO: confirm the public contact address before launch.
   email: 'hello@dvlprs.eu',
   location: 'Riga, Latvia',
+  city: 'Riga',
+  country: 'LV',
+  title: 'DVLPRS: websites, apps, AI agents, blockchain and smart homes in Riga',
+  tagline: 'From the first line of code to the last light switch.',
+  // Bump when the page content changes; used in structured data and llms.txt.
+  updated: '2026-12-05',
   description:
     'DVLPRS builds websites, mobile apps, AI and blockchain products, and sets up Home Assistant smart homes and electrical lighting. One team from code to cable, based in Riga, Latvia.',
 };
@@ -90,6 +95,12 @@ export const steps = [
 export const founder = {
   name: 'Kristaps Grinbergs',
   role: 'Founder',
+  url: 'https://kristaps.me',
+  bio: [
+    'Kristaps started DVLPRS after more than a decade of building software. For ten years he was technical co-founder of Qminder, queue management software used by companies such as Bolt and Uber, where he built the iOS apps and the Apple TV queue displays.',
+    'He went on to write smart contracts at Salto X and now leads developer relations at Flare Network, working on AI agents, MCP servers, on-chain payments and developer tools. He speaks at conferences including EthCC and DappCon.',
+    'Away from the keyboard he runs his own home on Home Assistant and writes custom integrations for it, which is how smart homes, lighting and wiring became part of the studio. When you work with DVLPRS, you talk to him directly.',
+  ],
   links: [
     { label: 'kristaps.me', href: 'https://kristaps.me' },
     { label: 'GitHub', href: 'https://github.com/fassko' },
@@ -97,3 +108,32 @@ export const founder = {
     { label: 'X', href: 'https://x.com/fassko' },
   ],
 };
+
+// Questions people (and AI assistants) ask before hiring us. Shown on the page and in structured data,
+// so every answer must stay true and match the visible text.
+export const faq = [
+  {
+    q: 'What does DVLPRS do?',
+    a: 'DVLPRS is a studio in Riga, Latvia that builds websites, native iOS and Android apps, AI agents and integrations, and blockchain products. It also installs Home Assistant smart homes, electrical wiring and lighting, so one team covers both the software and the physical setup.',
+  },
+  {
+    q: 'Can DVLPRS build an MCP server or AI agent for my product?',
+    a: 'Yes. DVLPRS builds MCP servers and agent skills that let Claude, ChatGPT and other AI tools work with your service, assistants that answer from your own documents, agents that take actions in your systems, and pay-per-call APIs for AI agents.',
+  },
+  {
+    q: 'Do you set up Home Assistant smart homes?',
+    a: 'Yes. DVLPRS installs and configures Home Assistant so lights, heating, blinds, sensors and energy meters work together and run locally, without depending on a vendor cloud. Work includes Zigbee, Thread and Matter devices, ESPHome sensors, local voice control and custom integrations for unsupported devices.',
+  },
+  {
+    q: 'How is a project priced?',
+    a: 'Every project starts with a short call. After it you get a written scope and a fixed estimate before any work begins, for software and for on-site installations alike.',
+  },
+  {
+    q: 'Who owns the code and documentation after the project?',
+    a: 'You do. At handover you receive the source code, credentials, wiring diagrams and documentation, and nothing depends on DVLPRS to keep running. Ongoing maintenance is optional.',
+  },
+  {
+    q: 'How do I start a project with DVLPRS?',
+    a: `Email ${site.email} with a few lines about the project, a rough timeline and where you are. You will get a reply within two working days.`,
+  },
+];

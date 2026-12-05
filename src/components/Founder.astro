@@ -19,19 +19,7 @@ import { founder } from '../data/site';
       <h2 id="founder-title">{founder.name}</h2>
       <p class="role">{founder.role}, based in Riga</p>
       <div class="bio">
-        <p>
-          Kristaps started DVLPRS after more than a decade of building software. For ten years he was technical
-          co-founder of Qminder, queue management software used by companies such as Bolt and Uber, where he built the
-          iOS apps and the Apple TV queue displays.
-        </p>
-        <p>
-          He went on to write smart contracts at Salto X and now leads developer relations at Flare Network, working
-          on AI agents, MCP servers, on-chain payments and developer tools. He speaks at conferences including EthCC and DappCon.
-        </p>
-        <p>
-          Away from the keyboard he runs his own home on Home Assistant and writes custom integrations for it, which is
-          how smart homes, lighting and wiring became part of the studio. When you work with DVLPRS, you talk to him directly.
-        </p>
+        {founder.bio.map((p) => <p>{p}</p>)}
       </div>
       <ul class="links">
         {
