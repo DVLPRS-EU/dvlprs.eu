@@ -1,0 +1,97 @@
+---
+import { steps } from '../data/site';
+---
+
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="process-title">How a project runs</h2>
+      <p>The same four steps whether we are shipping an app or wiring a living room.</p>
+    </div>
+    <ol class="steps">
+      {
+        steps.map((s, i) => (
+          <li>
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    position: relative;
+  }
+  /* the wire that links the steps */
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    right: 0;
+    height: 2px;
+    background: var(--wire);
+  }
+  li {
+    position: relative;
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 2px solid var(--wire);
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--wire);
+    position: relative;
+  }
+  h3 {
+    margin-top: 1.5rem;
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+  .steps p {
+    margin-top: 0.6rem;
+    color: var(--ink-soft);
+    font-size: var(--step--1);
+    line-height: 1.6;
+  }
+  @media (max-width: 56rem) {
+    .steps {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+    .steps::before {
+      top: 1.25rem;
+      bottom: 0;
+      left: calc(1.25rem - 1px);
+      right: auto;
+      width: 2px;
+      height: auto;
+    }
+    li {
+      padding-left: 4rem;
+    }
+    .num {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+    h3 {
+      margin-top: 0.35rem;
+    }
+  }
+</style>

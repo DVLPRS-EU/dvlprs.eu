@@ -1,0 +1,139 @@
+---
+import { software, physical, type Service } from '../data/site';
+
+const groups: { name: string; text: string; items: Service[] }[] = [
+  {
+    name: 'Software',
+    text: 'Products people use on a screen.',
+    items: software,
+  },
+  {
+    name: 'On site',
+    text: 'Work done in your home or office, with tools and cable.',
+    items: physical,
+  },
+];
+---
+
+<section class="section" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="services-title">What we do</h2>
+      <p>
+        Five services that usually need three different contractors. Pick one, or let us connect them so your app,
+        your house and your lights talk to each other.
+      </p>
+    </div>
+
+    {
+      groups.map((g) => (
+        <div class="group">
+          <div class="group-head">
+            <h3>{g.name}</h3>
+            <p>{g.text}</p>
+          </div>
+          <ul class="rows">
+            {g.items.map((s) => (
+              <li class="row" id={s.id}>
+                <h4>{s.name}</h4>
+                <p class="summary">{s.summary}</p>
+                <ul class="includes" aria-label={`${s.name} includes`}>
+                  {s.includes.map((i) => (
+                    <li>{i}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .group {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 1rem + 4vw, 5rem);
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--ink);
+  }
+  .group + .group {
+    margin-top: 2rem;
+  }
+  .group-head {
+    align-self: start;
+    position: sticky;
+    top: 6rem;
+  }
+  .group-head h3 {
+    font-size: var(--step-2);
+  }
+  .group-head p {
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+    font-size: var(--step--1);
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.75rem 2.5rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .row:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  h4 {
+    grid-column: 1 / -1;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .summary {
+    color: var(--ink-soft);
+    max-width: 34rem;
+  }
+  .includes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+    font-size: var(--step--1);
+  }
+  .includes li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .includes li::before {
+    content: '';
+    flex: none;
+    width: 0.9rem;
+    height: 2px;
+    background: var(--wire);
+  }
+  @media (max-width: 56rem) {
+    .group {
+      grid-template-columns: 1fr;
+    }
+    .group-head {
+      position: static;
+    }
+  }
+  @media (max-width: 40rem) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/kristaps.jpg';
+import { founder } from '../data/site';
+---
+
+<section class="section" id="founder" aria-labelledby="founder-title">
+  <div class="wrap grid">
+    <Image
+      src={photo}
+      alt="Portrait of Kristaps Grinbergs"
+      width={420}
+      height={420}
+      widths={[280, 420, 680]}
+      sizes="(max-width: 56rem) 70vw, 420px"
+      class="photo"
+    />
+    <div class="copy">
+      <h2 id="founder-title">{founder.name}</h2>
+      <p class="role">{founder.role}, based in Riga</p>
+      <div class="bio">
+        <p>
+          Kristaps started DVLPRS after more than a decade of building software. For ten years he was technical
+          co-founder of Qminder, queue management software used by companies such as Bolt and Uber, where he built the
+          iOS apps and the Apple TV queue displays.
+        </p>
+        <p>
+          He went on to write smart contracts at Salto X and now leads developer relations at Flare Network, working
+          on AI agents, on-chain payments and developer tools. He speaks at conferences including EthCC and DappCon.
+        </p>
+        <p>
+          Away from the keyboard he automates his own home, which is how lighting and wiring became part of the
+          studio. When you work with DVLPRS, you talk to him directly.
+        </p>
+      </div>
+      <ul class="links">
+        {
+          founder.links.map((l) => (
+            <li>
+              <a href={l.href} rel="me noopener" target="_blank">
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: start;
+  }
+  .photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 18px;
+    filter: grayscale(0.15);
+  }
+  h2 {
+    font-size: var(--step-3);
+  }
+  .role {
+    margin-top: 0.5rem;
+    color: var(--wire);
+    font-weight: 600;
+  }
+  .bio {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1.75rem;
+    max-width: 38rem;
+    color: var(--ink-soft);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+  }
+  .links a {
+    font-weight: 600;
+    text-decoration-color: var(--wire);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .links a:hover {
+    color: var(--wire);
+  }
+  @media (max-width: 56rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .photo {
+      max-width: 18rem;
+    }
+  }
+</style>
